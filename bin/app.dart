@@ -19,13 +19,13 @@ class Paquete {
   String toString() => '[$protocolo] IP: $IP | Tamaño: ${tKB.toStringAsFixed(2)} KB';
 }
 
-Future<void> ejecutarEscaneoSeguridad(Paquete paquete) async {
+Future<void> Escaneo(Paquete paquete) async {
   print('🟡 ALERTA DE SEGURIDAD Analizando IP: ${paquete.IP}');
   await Future.delayed(Duration(seconds: 2));
-  print('🟢 ANÁLISIS COMPLETADO La amenaza en ${paquete.IP} fue solucionada');
+  print('🟢 ANALISIS COMPLETO La amenaza en ${paquete.IP} fue solucionada');
 }
 
-Stream<Paquete> flujoTraficoRed() async* {
+Stream<Paquete> Red() async* {
   final aleatorio = Random();
   final protocolos = ['TCP', 'UDP', 'HTTP', 'HTTPS'];
 
@@ -43,13 +43,13 @@ Stream<Paquete> flujoTraficoRed() async* {
 
 void main() async {
   print('==============================================');
-  print(' SISTEMA DE MONITOREO DE RED INICIADO');
+  print('  Monitoreo de Red Iniciado');
   print('==============================================\n');
 
-  await for (var paquete in flujoTraficoRed()) {
+  await for (var paquete in Red()) {
     print(paquete);
     if (paquete.sospechoso) {
-      ejecutarEscaneoSeguridad(paquete);
+      Escaneo(paquete);
     }
   }
 }
