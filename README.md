@@ -1,1 +1,0 @@
-# Paradigma_de_Programacion_3
